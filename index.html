@@ -10,6 +10,7 @@
 <meta property="og:description" content="Повелительное наклонение за 15 минут. На историях.">
 <meta property="og:image" content="media/logo.png">
 <link rel="icon" href="media/favicon.png">
+<script defer src="assets/gsap-bundle.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -541,6 +542,211 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
   .rv{opacity:1;transform:none}
 }
 </style>
+<style data-polish>
+/* --- flat colour, readable small text --- */
+:root{--grad:#D6246E;--btn:#D6246E;--pk:#D6246E;--grey:#6F6663;--grey2:#776B66;--salmon-t:#5E392E;--out:cubic-bezier(.22,1,.36,1)}
+body{overflow-x:clip}
+.blob{display:none}
+.star{animation:none;filter:none}
+.hero .star,#polite .star,#day .star,#traps .star{display:none}
+.hero{background:var(--peach)}
+.top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lbl{font-size:12px;letter-spacing:.2em}
+.meta small,.seg button small,.chip span,.bub small,.part,.tli .tm,.notif small,.ticks,.sg .ba small,.face .tt{font-size:12px}
+.lead,.task li{font-weight:400}
+.hero-h .scr{color:#A66A57}
+.sg .ba small{opacity:1}
+.meter i{background:var(--pk)}
+.btn::after{display:none}
+.btn,.btn.glow{animation:none;box-shadow:0 12px 24px -14px rgba(150,20,70,.7)}
+.btn.ghost{box-shadow:0 0 0 2px var(--pk) inset}
+.final .btn.white{box-shadow:0 14px 26px -16px rgba(90,0,40,.7)}
+.final .btn.line{box-shadow:0 0 0 2px #fff inset}
+.say{position:relative}
+.say::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.top .pillbtn{padding:13px 20px}
+.exs button{min-height:44px}
+.bruno-stage{background:#FBE2D6}
+.bruno-stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:#F2C4AF}
+.bruno-stage>*{z-index:1}
+.lung .ring{background:var(--pk);box-shadow:0 0 0 14px rgba(214,36,110,.12);transform:scale(.74)}
+.lung .lt2{text-shadow:none}
+@media (hover:hover){.chip:not(.on):hover,.exs button:not(.act):hover,.qo button:not(:disabled):hover{background:var(--pkl)}.say:hover{transform:scale(1.08)}.btn:hover{transform:translateY(-2px)}}
+:focus-visible{outline:3px solid #1D1C1E;outline-offset:3px}
+
+/* --- signpost: brackets sit behind the boards --- */
+.pole{background:#A9A9AF}
+.clampx{z-index:0;background:#7f7f86;height:20px;width:30px;margin-left:-15px}
+.badge-spin{animation:none}
+.board{z-index:2;animation:none;cursor:pointer;box-shadow:0 16px 22px -16px rgba(0,0,0,.45)}
+.board.b1{background:var(--pk)}.board.b2{background:#6B5C55}
+.final .board.b1{background:#fff}
+.board .bt{position:relative}
+.board .bt i,.sgn i{font-style:normal;display:inline-block;white-space:pre}
+.sgn{position:absolute;left:0;top:0;line-height:1;white-space:nowrap;pointer-events:none}
+.sgn i{position:absolute;left:0;top:0}
+.notif{animation:npop .6s var(--out) forwards}
+.n1{animation-delay:.5s}.n2{animation-delay:.62s}.n3{animation-delay:.38s}
+
+/* --- traps: one line, every card filled, result stays on screen --- */
+.case{display:flex;flex-direction:column}.case .bd{flex:1}
+.demo{white-space:nowrap;cursor:pointer}
+.demo.sein{height:auto;min-height:110px;font-size:22px}
+@media (max-width:480px){.demo:not(.sein){font-size:48px}}
+.seinrow span{opacity:1;transform:none}
+.demo .w1{opacity:0}.demo .w2{opacity:1}
+.uml i{opacity:0}
+.ee{max-width:1em}.du{max-width:0;opacity:0;margin-right:0}
+.loop.play .w1,.loop.play .w1::after,.loop.play .w2,.loop.play .uml i,.loop.play .ee,.loop.play .du,.loop.play .seinrow span{animation-iteration-count:1;animation-fill-mode:backwards}
+@keyframes w1{0%,35%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-30px) rotate(-8deg)}}
+@keyframes w2{0%,45%{opacity:0;transform:scale(.4)}58%{opacity:1;transform:scale(1.12)}66%,100%{opacity:1;transform:none}}
+@keyframes ufall{0%,30%{transform:none;opacity:1}55%{transform:translateY(1.4em) rotate(90deg);opacity:1}65%,100%{transform:translateY(1.6em);opacity:0}}
+@keyframes ee{0%,25%{max-width:0}45%,100%{max-width:1em}}
+@keyframes du{0%,30%{max-width:2.6em;opacity:1;margin-right:.2em}50%,100%{max-width:0;opacity:0;margin-right:0}}
+@keyframes flipin{0%{opacity:0;transform:rotateX(90deg)}12%,100%{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:scale(.74)}45%,55%{transform:scale(1)}}
+
+/* --- machine: all verbs in view --- */
+.chips{flex-wrap:wrap;overflow:visible;margin:18px 0 0;padding:4px 0 10px}
+.chip{flex:1 0 auto}
+.stage.done{animation:none}
+
+/* --- wide screen --- */
+@media (min-width:900px){
+  .panel{padding:52px 56px}
+  .task{display:flex;flex-direction:column;justify-content:center}
+  .bruno .gline{margin-bottom:0}
+  #faces{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  #faces>*{margin-top:0!important}
+  #faces>h2,#faces>.lead,#faces>.faces,#faces>.wir,#faces>.case~.case{grid-column:1/-1}
+  #faces>.lead{margin:14px 0 0!important}
+  .bruno-stage{height:230px}
+  #faces>.case~.case .bd{padding:30px;font-size:18px}
+  .traps{grid-template-columns:repeat(6,1fr)}
+  .traps .case{grid-column:span 2!important}
+  .traps .case:nth-child(4),.traps .case:nth-child(5){grid-column:span 3!important}
+  .seinrow{grid-template-columns:repeat(4,1fr)}
+  #prefix .two{align-items:start}
+  .face .who{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){.notif{opacity:1;transform:none}}
+.face:nth-child(2) .who,.face:nth-child(2) .tt{color:#B3541B}
+@media (min-width:900px){
+  .split{grid-template-columns:1fr}
+  .task{display:grid;grid-template-columns:auto 1fr 1fr;gap:44px;align-items:center;padding:44px 56px}
+  .task h3,.task li:last-child{margin-bottom:0}.task .note{margin:0}
+  .task li{font-size:21px}
+  .split .story{display:grid;grid-template-columns:5fr 6fr;column-gap:56px;align-items:start}
+  .split .story>.ln,.split .story>.bub{grid-column:2;max-width:560px}
+  .split .story>.bub{max-width:420px;width:100%;justify-self:start}.split .story>.bub.me{justify-self:end}
+  .split .story>.lt{grid-column:1;grid-row:1/span 2}
+  .split .story>.db{grid-column:1;grid-row:3/span 7;align-self:start;margin:0}
+  .db-dest{font-size:30px;height:42px}.db-rail{height:88px}
+  .seinrow{font-size:19px}.seinrow span{font-size:19px}
+}
+/* steps change, the box keeps its height */
+#pStage{min-height:210px}
+@media (max-width:899px){.mcap{min-height:92px}}
+@media (min-width:900px){#pStage{min-height:170px}.mcap{min-height:72px}}
+/* == phone first == */
+:root{--cc:linear-gradient(rgba(238,232,227,.4),rgba(238,232,227,.4)),url(media/tx-concrete.webp) 0 0/320px;--pp:linear-gradient(rgba(253,241,235,.45),rgba(253,241,235,.45)),url(media/tx-paper.webp) 0 0/280px;--pn:linear-gradient(rgba(214,36,110,.5),rgba(214,36,110,.5)),url(media/tx-paper.webp) 0 0/280px;--riv:radial-gradient(circle,#8E8A88 0 2.6px,rgba(0,0,0,.25) 2.7px 3.6px,transparent 3.8px)}
+body{background:var(--cc),#EEE8E3}
+.top{background:#EEE8E3}
+.panel{border-radius:24px;background:var(--pp),var(--peach);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 22px -20px rgba(90,40,20,.6)}
+.panel.white{background:var(--pp),#fff}.panel.pink,.final{background:var(--pn),var(--pk);border-radius:24px}
+section{margin:18px 0}
+.say{width:46px;height:46px}.say svg{width:20px;height:20px}.say::after{inset:-1px}
+.lead,.story .ln{font-size:18px}.gline,.case .bd{font-size:16.5px!important}
+.bub small,.meta small,.notif small,.chip span,.seg button small,.exs button small,.tli .tm,.part,.lbl,.face .tt{font-size:13.5px}
+.bub .tr,.tli span.ru,.bub .tx+.tr{font-size:15px}.meta b{font-size:16px}.lbl{letter-spacing:.1em}
+.btn{border-radius:14px;min-height:62px;font-size:16px;letter-spacing:.05em;padding:0 20px}
+.btn,.btn.glow{box-shadow:0 5px 0 #96124A,0 20px 20px -14px rgba(120,10,55,.8);background:var(--pn),var(--pk)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #96124A}
+.btn.ghost{background:#fff;box-shadow:0 0 0 2px var(--pk) inset,0 5px 0 #E3C3CF}
+.final .btn.white{background:#fff;box-shadow:0 5px 0 #96124A}
+
+/* first screen: the platform, the loudspeaker, two enamel signs */
+.hero{padding:0 18px 26px;display:flex;flex-direction:column;background:var(--pp),var(--peach)}
+.hero-grid{display:flex;flex-direction:column;gap:0}.hero-grid>div:first-child{display:contents}
+.hero .signpost{order:-1;width:calc(100% + 36px);max-width:none;margin:0 -18px 18px;height:308px;overflow:hidden;background:#2A2523;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),0 100%)}
+.hphoto{position:absolute;right:-118px;top:-8px;height:326px;width:auto;max-width:none;aspect-ratio:860/517}
+.hero .pole,.hero .clampx{display:none}
+.hero .badge-spin{display:none}
+.hero-h{font-size:clamp(44px,12.9vw,98px);line-height:.98}
+.hero-h .scr{margin:4px 0 0 4px}
+.hero .cta{order:1;margin-top:14px}.hero .lead{order:2;margin-top:16px}.hero .cta a.link{min-height:44px;display:grid;place-items:center;font-size:16px}
+.hero .meta{order:3;margin:24px 0 0;padding:18px 0 0;border:0;border-top:1px dashed #D9B8AA}.hero .lbl{order:2;margin:22px 0 0}
+.board{border-radius:9px;padding:15px 24px}
+.board.b1,.board.b2{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 3px 0 rgba(0,0,0,.4),0 18px 18px -10px rgba(0,0,0,.75)}
+.board.b1{background:var(--riv) 6px 50%/9px 9px no-repeat,var(--riv) calc(100% - 6px) 50%/9px 9px no-repeat,var(--pn),var(--pk)}
+.board.b2{background:var(--riv) 6px 50%/9px 9px no-repeat,var(--riv) calc(100% - 6px) 50%/9px 9px no-repeat,#4B423E}
+.final .board.b1{background:var(--riv) 6px 50%/9px 9px no-repeat,var(--riv) calc(100% - 6px) 50%/9px 9px no-repeat,#fff}
+.board .km{font-size:15px}
+.hero .board.b1{top:118px;left:14px}.hero .board.b2{top:188px;right:12px}
+.hero .board .bt{font-size:clamp(24px,7.2vw,40px)}
+.horn{position:absolute;left:8px;top:6px;width:122px;z-index:3;overflow:visible}
+.horn .w{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.hero .n3{top:32px;left:142px;right:auto;border-radius:6px 16px 16px 16px;padding:10px 14px 11px 10px;box-shadow:0 14px 16px -8px rgba(0,0,0,.7)}.hero .n3 b{font-size:17px}
+.hero .n1,.hero .n2{display:none}
+.marquee{border-radius:0;margin:22px -14px;box-shadow:0 14px 14px -10px rgba(0,0,0,.5)}
+
+/* station board, sheets, plates */
+.db{border-radius:10px;background:url(media/tx-concrete.webp) 0 0/280px,#0B1E4B;border:7px solid #20242E;border-top-width:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 22px 20px -16px rgba(5,15,40,.9)}
+.db-top{font-size:15px}.db-dest{font-size:27px;height:38px}.db-tick{font-size:14.5px}
+.bub{border-radius:4px 16px 16px 16px}.bub.me{border-radius:16px 4px 16px 16px}.bub .tx{font-size:19px}
+.tli{border-radius:14px}.tli b{font-size:18px}.tl{padding-left:28px}.tl::before,.tl-fill{left:5px}
+.case{border-radius:16px;box-shadow:0 22px 22px -18px rgba(110,45,25,.6)}
+.case .hd{position:relative;padding:17px 34px;font-size:16.5px;background:var(--riv) 12px 50%/9px 9px no-repeat,var(--riv) calc(100% - 12px) 50%/9px 9px no-repeat,var(--pn),var(--pk)}
+.case .res{border-radius:12px;font-size:16.5px;padding:12px 10px 12px 14px;gap:8px;text-wrap:balance}.case .res .say{width:44px;height:44px}
+.hero .cta.rv,.hero .lead.rv{opacity:1;transform:none;transition:none}
+.exs button{min-height:50px;font-size:17px;border-radius:10px;box-shadow:0 0 0 1.5px #E8CFC4 inset,0 3px 0 #E8CFC4}.exs button:active,.chip:active,.qo button:active,.seg button:active{transform:translateY(2px)}
+.exs button small{font-size:14.5px}.chip b{font-size:17px}.seg button{min-height:56px;font-size:18px}
+.face{border-radius:18px;box-shadow:0 22px 22px -18px rgba(110,45,25,.55)}.face .ex b{font-size:19px}.face .ex span{font-size:15px}.face .f,.face .for{font-size:16px}
+.qo button{min-height:60px;border-radius:12px}
+.signs{gap:16px 14px}.sg{height:132px}
+.sg .fa,.sg .ba{border-radius:10px}
+.sg .fa{border:0;font-size:17.5px;background:var(--riv) 50% 7px/9px 9px no-repeat,var(--riv) 50% calc(100% - 7px)/9px 9px no-repeat,var(--cc),#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px var(--pk),0 3px 0 #B9A79E,0 20px 16px -14px rgba(60,20,20,.75)}
+.sg .fa::before{background:repeating-linear-gradient(135deg,transparent 0 9.5px,#D93A3A 9.5px 13px,transparent 13px 30px)}
+.sg .ba{font-size:16.5px}.sg .ba small{font-size:14px}
+
+/* Bruno is a real dog now */
+.bruno{border-radius:18px}
+.bruno-stage{height:262px;background:url(media/tx-paper.webp) 0 0/280px,#F7D3C2;border-radius:12px}
+.bruno-stage::before{height:24%;background:#A9C48B;box-shadow:inset 0 5px 0 #C6DBA9}
+.dog{margin-bottom:-40px;font-size:0;filter:drop-shadow(0 12px 7px rgba(70,30,10,.42))}
+.dog img{width:150px;height:auto}
+.dog.sitz{transform:translateY(-10px)}.dog.platz{transform:translateY(30%)}.dog.komm{transform:scale(1.28) translateY(26px)}
+.dbub{font-size:16px;border-radius:14px 14px 14px 4px;z-index:3}
+
+/* the way out of the doctor's office */
+.exit{position:relative;height:196px;overflow:hidden;background:#DDE3E6}
+.exit>img{width:100%;height:112%;object-fit:cover}
+.exit i{position:absolute;left:50%;top:14px;translate:-50% 0;padding:6px 14px 7px;border-radius:5px;background:#0E8A4B;color:#fff;font:700 17px/1.1 Montserrat,sans-serif;font-style:normal;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 8px 10px -4px rgba(0,0,0,.5);white-space:nowrap}
+.lung .ring{box-shadow:0 0 0 14px rgba(214,36,110,.14),0 24px 20px -8px rgba(120,10,55,.4)}
+
+@media (max-width:374px){.hero .signpost{height:284px}.hero .board.b2{top:176px}.hero .n3{left:122px}.horn{width:104px}}
+@media (min-width:640px) and (max-width:899px){.hphoto{right:0;width:100%;height:auto;top:-60px}.hero .signpost{height:420px}.hero .board.b1{top:200px}.hero .board.b2{top:290px}}
+@media (min-width:900px){
+  section{margin:22px 0}
+  .hero{padding:0 56px 44px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px}.hero-grid>div:first-child{display:block;padding-top:44px}
+  .hero .signpost{order:2;width:calc(100% + 56px);margin:0 -56px 0 0;height:640px;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+  .hphoto{height:108%;right:-6%;top:-2%}.hero-grid{align-items:start}
+  .horn{left:84px;top:24px;width:190px}.hero .n3{top:62px;left:264px}.hero .n3 b{font-size:22px}
+  .hero .board.b1{top:270px;left:60px}.hero .board.b2{top:392px;right:44px}.hero .board{padding:20px 34px}
+  .hero-h{font-size:min(5.5vw,78px)}.hero .cta{flex-direction:row;align-items:center}.hero .btn{padding:0 40px}
+  .hero .n1,.hero .n2{display:flex;top:auto}.hero .n1{left:70px;bottom:36px}.hero .n2{right:44px;bottom:86px}
+  .exit{height:260px}.bruno-stage{height:300px}.dog img{width:180px}.sg{height:150px}
+}
+main{overflow-x:clip}
+.exs button.act small{color:#fff}
+.sg:not(.go) .fa::before{background:linear-gradient(45deg,transparent 43%,#D93A3A 43% 57%,transparent 57%)}
+.dbub{width:max-content}.hero .notif{width:max-content}
+.bub.typing .tx{display:flex;visibility:hidden}.bub.typing .tr{display:block;visibility:hidden}.bub.typing::after{position:absolute;left:14px;top:38px;margin:0}
+.board .bt{white-space:nowrap;flex:none}
+@media (max-width:389px){.hero .board{padding:14px 18px;gap:8px}.hero .board .bt{font-size:22px}.hero .board.b2{right:8px}}
+/* == end phone first == */
+</style>
 </head>
 <body>
 
@@ -604,13 +810,15 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
     </div>
 
     <div class="signpost rv zoom" style="--d:2" aria-hidden="true">
+      <img class="hphoto" src="media/train.webp" alt="" width="860" height="517" decoding="async" fetchpriority="high">
+      <svg class="horn" viewBox="0 0 160 110"><path d="M6 4h12v44H6z" fill="#6E6A68"/><path d="M18 18h22v14H18z" fill="#8D8886"/><path d="M34 12h24q6 0 6 6v24q0 6-6 6H34q-8 0-8-8V20q0-8 8-8z" fill="#3A3533"/><path d="M60 16L108 2v62L60 46z" fill="#D9D4D0"/><path d="M60 34L108 40v24L60 46z" fill="#B7B0AB"/><ellipse cx="109" cy="33" rx="10" ry="32" fill="#D6246E"/><ellipse cx="110" cy="33" rx="6" ry="21" fill="#8E1148"/><path class="w" d="M126 20q8 13 0 26"/><path class="w" d="M138 12q13 21 0 42"/><path class="w" d="M150 4q18 29 0 58"/></svg>
       <svg class="badge-spin" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="49" fill="#1D1C1E"/><text font-family="Oswald" font-size="10" font-weight="700" fill="#fff" letter-spacing="1.6"><textPath href="#circ">KOMM! ✦ GIB! ✦ WARTE! ✦ SEI! ✦ FAHR! ✦</textPath></text><text x="50" y="62" text-anchor="middle" font-family="Oswald" font-size="34" font-weight="700" fill="#E8327C">!</text></svg>
       <div class="notif n3"><div class="av d">K</div><div><small>Kontrolleur · сейчас</small><b class="r">Steigen Sie aus!</b></div></div>
       <div class="pole"></div>
       <div class="clampx" style="top:78px"></div>
       <div class="clampx" style="top:190px"></div>
-      <div class="board b1"><span class="km">du<br>·</span><span class="bt">Komm!</span><span class="ar">→</span></div>
-      <div class="board b2"><span class="ar">←</span><span class="bt">Kommen Sie!</span><span class="km">Sie<br>·</span></div>
+      <div class="board b1"><span class="km">du</span><span class="bt">Komm!</span><span class="ar">→</span></div>
+      <div class="board b2"><span class="ar">←</span><span class="bt">Kommen Sie!</span><span class="km">Sie</span></div>
       <div class="notif n1"><div class="av">A</div><div><small>Arzt · 10:28</small><b class="r">Atmen Sie ein!</b></div></div>
       <div class="notif n2"><div class="av y">N</div><div><small>Nachbar · 18:05</small><b>Sitz! Platz!</b></div></div>
     </div>
@@ -698,7 +906,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
 
   <div class="bruno rv">
     <h3><span class="pk">Покомандуй</span> Бруно</h3>
-    <div class="bruno-stage"><div class="dbub" id="dbub"></div><div class="dog" id="dog">🐕</div></div>
+    <div class="bruno-stage"><div class="dbub" id="dbub"></div><div class="dog" id="dog"><img src="media/dog.webp" alt="" width="383" height="610" loading="lazy" decoding="async"></div></div>
     <div class="exs" id="dogBtns">
       <button data-cmd="sitz" data-say="Sitz!">Sitz! <small>сидеть</small></button>
       <button data-cmd="platz" data-say="Platz!">Platz! <small>лежать</small></button>
@@ -835,7 +1043,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
     <div class="case rv" style="--d:1">
       <div class="hd"><b>Ловушка №5</b> — sein, отдельный персонаж</div>
       <div class="bd">
-        <div class="demo loop" style="height:auto;min-height:110px;font-size:22px"><div class="seinrow"><span>Sei!</span><span>Seid!</span><span>Seien Sie!</span><span>Seien wir!</span></div></div>
+        <div class="demo loop sein"><div class="seinrow"><span>Sei!</span><span>Seid!</span><span>Seien Sie!</span><span>Seien wir!</span></div></div>
         <p style="font-size:15px;margin-top:12px">sein всегда выпендривается. Запомни и&nbsp;не&nbsp;спорь.</p>
         <div class="exs"><button data-say="Sei ruhig!">Sei ruhig! <small>успокойся</small><svg><use href="#spk"/></svg></button><button data-say="Seien Sie bitte pünktlich!">Seien Sie pünktlich!<svg><use href="#spk"/></svg></button></div>
       </div>
@@ -851,6 +1059,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
       <h2 class="h h2 rv"><span class="pk">Приставка</span><br>улетает в&nbsp;конец</h2>
       <div class="case rv" style="margin-top:22px">
         <div class="hd"><b>История 4/4</b> — Hausarzt</div>
+        <div class="exit" aria-hidden="true"><img src="media/corridor.webp" alt="" width="620" height="315" loading="lazy" decoding="async"><i>Ausgang →</i></div>
         <div class="bd story">
           <p class="ln">Я пришёл к&nbsp;врачу. Кашель.</p>
           <p class="ln">Врач слушает. Говорит: <b>Atmen Sie ein.</b> Я вдыхаю.</p>
@@ -964,7 +1173,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
     </div>
     <div class="signpost" aria-hidden="true">
       <div class="pole"></div>
-      <div class="board b1"><span class="km">du<br>·</span><span class="bt">Fang an!</span><span class="ar">→</span></div>
+      <div class="board b1"><span class="km">du</span><span class="bt">Fang an!</span><span class="ar">→</span></div>
       <div class="board b2"><span class="ar">←</span><span class="bt">Fangen Sie an!</span></div>
     </div>
   </div>
@@ -974,7 +1183,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--ink)}
 
 <footer>
   <a class="brand" href="#top"><img src="media/logo.png" alt="">Stellas Deutsch</a>
-  <p>Немецкий без воды · <a href="https://t.me/stellas_d" target="_blank" rel="noopener">t.me/stellas_d</a></p>
+  <p>Немецкий без воды <span data-ru-only>· <a href="https://t.me/stellas_d" target="_blank" rel="noopener">t.me/stellas_d</a></span></p>
 </footer>
 
 
@@ -1346,6 +1555,114 @@ if(matchMedia('(hover:hover)').matches&&!RM)$$('.tf').forEach(el=>{
   el.addEventListener('pointerleave',()=>{el.style.transition='transform .5s';el.style.transform='';});
 });
 })();
+</script>
+<script data-polish>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EASE = 'cubic-bezier(.22,1,.36,1)', IO = 'cubic-bezier(.6,0,.3,1)', FALL = 'cubic-bezier(.5,0,.8,.5)';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+
+  function parts(bt, list){ bt.textContent = ''; return list.map(function(t){ var i = document.createElement('i'); i.textContent = t; bt.appendChild(i); return i; }); }
+  function ghost(bt, list){ var g = document.createElement('span'); g.className = 'sgn'; bt.appendChild(g); return list.map(function(t){ var i = document.createElement('i'); i.textContent = t; g.appendChild(i); return i; }); }
+  function mv(x, y, r){ return 'translate(' + (x || 0) + 'px,' + (y || 0) + 'px) rotate(' + (r || 0) + 'deg)'; }
+
+  /* du-sign: "du kommst" loses its pronoun and its ending, what is left becomes the command */
+  function duSign(board, stem, end, rest){
+    var bt = $('.bt', board), ar = $('.ar', board), km = $('.km', board), CAP = stem.charAt(0).toUpperCase();
+    var real = parts(bt, [CAP, stem.slice(1), rest]), g = ghost(bt, ['du', stem.charAt(0), end]), live = [];
+    g.forEach(function(x){ x.style.opacity = 0; });
+    return function(t0){
+      live.forEach(function(a){ a.cancel(); }); live = [];
+      var run = function(el, kf, d, at, ease){ live.push(el.animate(kf, {duration:d, delay:t0 + at, easing:ease || EASE, fill:'both'})); };
+      var W = function(x){ return x.offsetWidth; }, gap = W(g[0])*.28, room = ar ? ar.offsetLeft + ar.offsetWidth - bt.offsetLeft : 200;
+      var full = W(g[0]) + gap + W(g[1]) + W(real[1]) + W(g[2]), left = (km ? -(bt.offsetLeft - km.offsetLeft) : 0), x0 = left + Math.max(0, (room - left - full)/2), k = x0 + W(g[0]) + gap, end0 = k + W(g[1]) + W(real[1]), omm = k + W(g[1]) - W(real[0]);
+      if(km) run(km, [{opacity:0}, {opacity:1}], 300, 2300);
+      if(ar) run(ar, [{opacity:0, transform:mv(-14)}, {opacity:1, transform:'none'}], 380, 2350);
+      run(g[0], [{opacity:0, transform:mv(x0)}, {opacity:1, transform:mv(x0), offset:.12}, {opacity:1, transform:mv(x0), offset:.5}, {opacity:1, transform:mv(x0, -8, -10), offset:.6, easing:FALL}, {opacity:0, transform:mv(x0 - 14, 150, -70)}], 1900, 0, 'linear');
+      run(g[2], [{opacity:0, transform:mv(end0)}, {opacity:1, transform:mv(end0), offset:.1}, {opacity:1, transform:mv(end0), offset:.62}, {opacity:1, transform:mv(end0 + 5, -7, 14), offset:.71, easing:FALL}, {opacity:0, transform:mv(end0 + 24, 150, 80)}], 2300, 0, 'linear');
+      run(g[1], [{opacity:0, transform:mv(k)}, {opacity:1, transform:mv(k), offset:.1}, {opacity:1, transform:mv(k), offset:.8, easing:IO}, {opacity:1, transform:mv(0), offset:.985}, {opacity:0, transform:mv(0)}], 2350, 0, 'linear');
+      run(real[1], [{opacity:0, transform:mv(omm)}, {opacity:1, transform:mv(omm), offset:.1}, {opacity:1, transform:mv(omm), offset:.8, easing:IO}, {opacity:1, transform:mv(0)}], 2350, 0, 'linear');
+      run(real[0], [{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'scale(1.25)', offset:.4}, {opacity:1, transform:'none'}], 420, 2280);
+      run(real[2], [{opacity:0, transform:'translateY(-40px) scale(1.6)'}, {opacity:1, transform:'none'}], 360, 2480);
+      board.animate([{rotate:'0deg'}, {rotate:'-2.4deg'}, {rotate:'1.4deg'}, {rotate:'0deg'}], {duration:900, delay:t0 + 1150, easing:'ease-in-out'});
+    };
+  }
+
+  /* Sie-sign: pronoun and verb trade places */
+  function sieSign(board, verb, rest){
+    var bt = $('.bt', board), low = verb.charAt(0).toLowerCase();
+    var real = parts(bt, [verb.charAt(0), verb.slice(1), ' ', 'Sie', rest]), g = ghost(bt, [low]), live = [];
+    g[0].style.opacity = 0;
+    return function(t0){
+      live.forEach(function(a){ a.cancel(); }); live = [];
+      var run = function(el, kf, d, at, ease){ live.push(el.animate(kf, {duration:d, delay:t0 + at, easing:ease || EASE, fill:'both'})); };
+      var sie = real[3], v = sie.offsetWidth + real[2].offsetWidth, back = -sie.offsetLeft;
+      run(sie, [{transform:mv(back)}, {transform:mv(back*.5, 30)}, {transform:mv(0)}], 760, 1500, IO);
+      run(real[1], [{transform:mv(v)}, {transform:mv(v*.5, -26)}, {transform:mv(0)}], 760, 1500, IO);
+      run(g[0], [{opacity:1, transform:mv(v)}, {opacity:1, transform:mv(v*.5, -26), offset:.49}, {opacity:1, transform:mv(0), offset:.98}, {opacity:0, transform:mv(0)}], 780, 1500, IO);
+      run(real[0], [{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'scale(1.25)', offset:.4}, {opacity:1, transform:'none'}], 420, 2230);
+      if(rest.trim()) run(real[4], [{opacity:0, transform:'translateY(-40px) scale(1.6)'}, {opacity:1, transform:'none'}], 360, 2430);
+      board.animate([{rotate:'0deg'}, {rotate:'1.8deg'}, {rotate:'-1deg'}, {rotate:'0deg'}], {duration:900, delay:t0 + 2350, easing:'ease-in-out'});
+    };
+  }
+  function seen(el, th, fn){ if(!el) return; new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); fn(); } }, {threshold:th}).observe(el); }
+
+  var hero = $('.hero .signpost'), b1 = hero && $('.b1', hero), b2 = hero && $('.b2', hero);
+  if(b1 && b2){
+    var du = duSign(b1, 'komm', 'st', '!'), sie = sieSign(b2, 'Kommen', '!'), at = 0;
+    var go = function(){ if(Date.now() - at < 5200) return; at = Date.now(); du(250); sie(2300); };
+    (document.fonts && document.fonts.ready || Promise.resolve()).then(function(){ seen(b2, .6, go); });
+    [b1, b2].forEach(function(b){ b.addEventListener('click', go); });
+  }
+
+  /* trap demos: play once in turn, keep the result, replay on tap */
+  $$('.demo.loop').forEach(function(d){
+    d.addEventListener('click', function(){ d.classList.remove('play'); void d.offsetWidth; d.classList.add('play'); });
+  });
+
+  /* the dog hears you: the pressed button sends the word to him */
+  var stage = $('.bruno-stage'), dog = $('#dog');
+  if(stage && dog) $$('#dogBtns [data-cmd]').forEach(function(b){ b.addEventListener('click', function(){
+    dog.animate([{rotate:'0deg'}, {rotate:'-6deg'}, {rotate:'0deg'}], {duration:320, easing:EASE});
+  }); });
+})();
+/* == phone first == */
+(function(){
+  var d = document, $ = function(s){ return d.querySelector(s); };
+  function start(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return;
+    G.registerPlugin(ScrollTrigger);
+    G.matchMedia().add('(prefers-reduced-motion: no-preference)', function(){
+      /* the train pulls in, the loudspeaker shouts, the signs drop onto their screws */
+      var ph = $('.hphoto'), horn = $('.horn'), wv = horn && horn.querySelectorAll('.w'), n3 = $('.hero .n3');
+      if(ph && horn){
+        G.fromTo(ph, {xPercent:16, scale:1.12}, {xPercent:0, scale:1, duration:1.5, ease:'power3.out'});
+        var t = G.timeline({delay:.5});
+        t.from(horn, {y:-150, rotation:-24, duration:.55, ease:'back.out(1.6)'})
+         .fromTo('.hero .b1', {y:-46, autoAlpha:0}, {y:0, autoAlpha:1, duration:.4, ease:'power3.in'}, .2)
+         .fromTo('.hero .b2', {y:-46, autoAlpha:0}, {y:0, autoAlpha:1, duration:.4, ease:'power3.in'}, .34);
+        var shout = function(){ return G.timeline()
+          .to(horn, {rotation:4, transformOrigin:'20% 30%', duration:.07, repeat:9, yoyo:true, ease:'none'}, 0).set(horn, {rotation:0}, .75)
+          .fromTo(wv, {autoAlpha:0, scale:.55, transformOrigin:'0% 50%'}, {autoAlpha:1, scale:1, duration:.32, stagger:.1, repeat:1, repeatDelay:.12, ease:'power2.out'}, 0)
+          .fromTo(n3, {scale:.4, transformOrigin:'0% 30%'}, {scale:1, duration:.5, ease:'back.out(2.2)'}, .08); };
+        t.add(shout(), .8);
+        horn.addEventListener('click', shout);
+        G.to(ph, {yPercent:7, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      }
+      /* the corridor: he walks towards the exit, then turns back */
+      var ex = $('.exit>img');
+      if(ex) G.timeline({scrollTrigger:{trigger:'.exit', start:'top 72%', once:true}}).fromTo(ex, {scale:1, transformOrigin:'46% 56%'}, {scale:1.7, duration:2.6, ease:'sine.inOut'}).to(ex, {scale:1, duration:.8, ease:'power3.inOut'}, '+=.35');
+      /* plates are screwed on one by one */
+      G.utils.toArray('.case .hd').forEach(function(h){ G.from(h, {rotationX:-70, transformPerspective:700, transformOrigin:'50% 0%', duration:.7, ease:'back.out(1.7)', scrollTrigger:{trigger:h, start:'top 88%', once:true}}); });
+      /* the dog hops in when you get there */
+      var dg = $('.dog img');
+      if(dg) G.fromTo(dg, {x:-230, rotation:-14}, {x:0, rotation:0, duration:.9, ease:'back.out(1.5)', scrollTrigger:{trigger:'.bruno-stage', start:'top 75%', once:true}});
+    });
+  }
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', start) : start();
+})();
+/* == end phone first == */
 </script>
 </body>
 </html>
