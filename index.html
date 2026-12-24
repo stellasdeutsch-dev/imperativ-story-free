@@ -1045,7 +1045,7 @@ main{overflow-x:clip}
       <div class="bd">
         <div class="demo loop sein"><div class="seinrow"><span>Sei!</span><span>Seid!</span><span>Seien Sie!</span><span>Seien wir!</span></div></div>
         <p style="font-size:15px;margin-top:12px">sein всегда выпендривается. Запомни и&nbsp;не&nbsp;спорь.</p>
-        <div class="exs"><button data-say="Sei ruhig!">Sei ruhig! <small>успокойся</small><svg><use href="#spk"/></svg></button><button data-say="Seien Sie bitte pünktlich!">Seien Sie pünktlich!<svg><use href="#spk"/></svg></button></div>
+        <div class="exs"><button data-say="Sei ruhig!">Sei ruhig! <small>не шуми</small><svg><use href="#spk"/></svg></button><button data-say="Seien Sie bitte pünktlich!">Seien Sie pünktlich!<svg><use href="#spk"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -1318,7 +1318,7 @@ function stepsDu(k){
     {c:'Берём <b>sein</b> на du: <b>du bist</b>.',t:[['p','du','p'],['s','bist','s']]},
     {c:'Выкидываем <b>du</b>. Как обычно.',t:[['p','du','p x'],['s','bist','s']]},
     {c:'А дальше sein выпендривается. <b>bist</b> не работает. Вообще.',t:[['s','bist','s x']]},
-    {c:'Просто запомни: <b>Sei!</b> Sei ruhig! — Успокойся!',t:[['z','Sei','s hl'],['o','ruhig','o'],['m','!','m']],say:'Sei ruhig!'}
+    {c:'Просто запомни: <b>Sei!</b> Sei ruhig! Не шуми!',t:[['z','Sei','s hl'],['o','ruhig','o'],['m','!','m']],say:'Sei ruhig!'}
   ];
   const [st,en]=v.du,sep=v.sep?[['r',v.sep,'r']]:[],S=[];
   S.push({c:`Берём глагол на du: <b>du ${st}${en}${v.sep?' '+v.sep:''}</b>.`,t:[['p','du','p'],['s',st,'s'],['e',en,'e'],...sep]});
@@ -1456,7 +1456,7 @@ $$('#signGrid .sg').forEach(b=>{io.observe(b);b.addEventListener('click',()=>{b.
 /* ---------- quiz ---------- */
 const Q=[
   {q:'Другу за столом: «___ mir das Salz!»',v:'geben',o:['Geb','Gib','Gibst'],a:1,e:'e → i остаётся: du <b>gib</b>st → <b>Gib!</b> «Geb» — ошибка.'},
-  {q:'Врачу в регистратуре: «___ bitte!»',v:'warten',o:['Warte','Wartet','Warten Sie'],a:2,e:'Врач — это Sie. Глагол + Sie: <b>Warten Sie bitte!</b>'},
+  {q:'Врачу, который уже уходит: «___ bitte!»',v:'warten',o:['Warte','Wartet','Warten Sie'],a:2,e:'Врач — это Sie. Глагол + Sie: <b>Warten Sie bitte!</b>'},
   {q:'Детям на площадке: «___ leise!»',v:'sein',o:['Sei','Seid','Sind'],a:1,e:'Детям — это ihr. sein на ihr: <b>Seid leise!</b>'},
   {q:'Другу за рулём: «___ langsamer!»',v:'fahren',o:['Fähr','Fahr','Fahre du'],a:1,e:'Умлаут отваливается: du fährst → <b>Fahr!</b> И никакого du.'},
   {q:'Подруге: «___ mich morgen ___!»',v:'anrufen',o:['Anruf … —','Ruf … an','Rufst … an'],a:1,e:'Приставка улетает в конец: <b>Ruf mich morgen an!</b>'},
